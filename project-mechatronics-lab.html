@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mechatronics Lab Project — Pablo Pena</title>
+<link href="images/newlogo.png" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<style>
+    :root {
+      --bg: #F6F4EE;
+      --surface: #FFFFFF;
+      --surface-2: #EFEBE1;
+      --ink: #1C2333;
+      --ink-soft: #5B6373;
+      --ink-faint: #8A8F9C;
+      --accent: #C64A1E;
+      --accent-ink: #FFFFFF;
+      --line: #D8D2C2;
+      --line-strong: #1C2333;
+      --grid: rgba(28,35,51,0.05);
+      --shadow: 0 2px 24px rgba(28,35,51,0.06);
+      --radius: 2px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #12151C;
+      --surface: #1A1F29;
+      --surface-2: #202634;
+      --ink: #ECE9E0;
+      --ink-soft: #A2A8B5;
+      --ink-faint: #6D7280;
+      --accent: #FF7A3D;
+      --accent-ink: #12151C;
+      --line: #2B3140;
+      --line-strong: #ECE9E0;
+      --grid: rgba(236,233,224,0.05);
+      --shadow: 0 2px 24px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg,var(--grid) 1px, transparent 1px),
+        var(--bg);
+      background-size: 32px 32px, 32px 32px, 100% 100%;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; margin: 0; letter-spacing: -0.01em; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { height: 34px; width: 34px; object-fit: contain; border-radius: 50%; }
+    .brand span { font-family: 'Space Grotesk'; font-weight: 600; font-size: 16px; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      padding: 9px 14px;
+      border-radius: 20px;
+      transition: all .2s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--ink);
+      background: var(--surface-2);
+    }
+    .theme-toggle {
+      position: relative;
+      width: 52px; height: 28px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .theme-toggle .knob {
+      position: absolute; top: 2px; left: 2px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent-ink); font-size: 11px;
+      transition: transform .3s cubic-bezier(.65,0,.35,1);
+    }
+    html[data-theme="dark"] .theme-toggle .knob { transform: translateX(24px); }
+
+    main { padding: 56px 0 80px; }
+    .hero-card, .panel {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow);
+    }
+    .hero-card { padding: 40px clamp(20px, 5vw, 56px); margin-bottom: 24px; }
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 22px; height: 1px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .hero-card h1 { font-size: clamp(30px, 4.4vw, 46px); margin-bottom: 12px; }
+    .hero-card p { color: var(--ink-soft); max-width: 760px; font-size: 16px; }
+
+    .content-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; }
+    .panel { padding: 24px; }
+    .panel h2 { font-size: 22px; margin-bottom: 10px; }
+    .panel h3 { font-size: 16px; margin-top: 16px; margin-bottom: 8px; }
+    .panel p, .panel li { color: var(--ink-soft); }
+    .panel ul { margin: 0; padding-left: 18px; }
+    .panel li + li { margin-top: 8px; }
+    .video-grid { display: grid; gap: 16px; margin-top: 18px; }
+    .video-card {
+      border: 1px solid var(--line);
+      padding: 14px;
+      background: var(--surface-2);
+    }
+    .video-card a {
+      font-family: 'IBM Plex Mono';
+      font-size: 12px;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .story-sections { display: grid; gap: 18px; margin-top: 24px; }
+    .story-card {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      align-items: start;
+    }
+    .story-card h3 { font-size: 20px; margin-bottom: 10px; }
+    .story-card p { color: var(--ink-soft); margin: 0 0 12px; }
+    .story-card ul { margin: 0; padding-left: 18px; color: var(--ink-soft); }
+    .story-card li + li { margin-top: 8px; }
+    .story-media, .story-copy { min-width: 0; }
+    .media-frame {
+      border: 1px dashed var(--line-strong);
+      background: linear-gradient(135deg, var(--surface-2), var(--surface));
+      min-height: 220px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-soft);
+      text-align: center;
+      font-size: 14px;
+      padding: 16px;
+      font-family: 'IBM Plex Mono', monospace;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .media-frame.small { min-height: 150px; }
+    .media-frame.circuit-image { min-height: 300px; padding: 10px; }
+    .media-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .media-frame.photo img { object-fit: contain; }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .media-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .story-card.text-only {
+      grid-template-columns: 1fr;
+    }
+    .horizontal-scroll-gallery {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(220px, 320px);
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scroll-snap-type: x proximity;
+    }
+    .horizontal-scroll-gallery .media-frame {
+      min-height: 220px;
+      scroll-snap-align: start;
+    }
+    .horizontal-scroll-gallery.fit-gallery {
+      grid-auto-flow: initial;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-columns: initial;
+      overflow-x: hidden;
+      gap: 16px;
+    }
+    .fit-gallery .media-frame {
+      min-height: 360px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+    .data-table th,
+    .data-table td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+    }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0; text-align: center; margin-top: 40px; }
+    footer p { margin: 0; font-size: 12px; color: var(--ink-faint); font-family: 'IBM Plex Mono'; }
+
+    @media (max-width: 860px) {
+      .content-grid { grid-template-columns: 1fr; }
+      .story-card { grid-template-columns: 1fr; }
+      .media-grid,
+      .media-grid.three { grid-template-columns: 1fr; }
+      .horizontal-scroll-gallery.fit-gallery { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+<header>
+<div class="container">
+<nav aria-label="Primary Navigation">
+<a class="brand" href="index.html">
+<img alt="Pablo Pena Logo" src="images/newlogo.png"/>
+<span>Pablo Peña</span>
+</a>
+<div class="nav-links">
+<a href="index.html"><i class="fa fa-house"></i><span>Home</span></a>
+<a href="projects.html"><i class="fa fa-diagram-project"></i><span>Projects</span></a>
+</div>
+<button aria-label="Toggle dark mode" class="theme-toggle" id="themeToggle">
+<span class="knob"><i class="fa-solid fa-sun" id="knobIcon"></i></span>
+</button>
+</nav>
+</div>
+</header>
+<main>
+<div class="container">
+<div class="hero-card">
+<div class="eyebrow">Project — Mechatronics</div>
+<h1>Mechatronics Wind Turbine</h1>
+<p>Designed and built an AC-to-digital fan-speed indicator using a full-wave rectifier, smoothing capacitor, and LM399 comparator stages. The system converts the fan blade’s generated AC voltage into a stable DC signal, then activates low-speed and high-speed LEDs based on adjustable voltage thresholds.</p>
+</div>
+<div class="content-grid">
+<div class="panel">
+<h2>System Overview</h2>
+<p>The completed system uses two main circuits:</p>
+<ul>
+<li><strong>Rectifier circuit:</strong> converts AC from the spinning fan blades to smooth DC.</li>
+<li><strong>Comparator circuit:</strong> compares rectified DC with adjustable low and high threshold voltages.</li>
+<li><strong> Note:</strong> The 3D print of my mount was broken during the final testing day due to rough handling, so the mount shown in the picture was a different design than what is shown in the CAD section.</li>
+</ul>
+<div class="media-frame" style="margin-top:18px;min-height:300px"><img src="images/mechatronicssetup.png" alt="Physical breadboard setup"></div>
+</div>
+<div class="panel">
+<h2>Engineering Highlights</h2>
+  <h3>Project Objective</h3>
+  <ul>
+    <li>Convert the AC voltage output from a fan generator to a DC voltage.</li>
+    <li>Build an indicator system that features the following: </li>
+      <ul>
+        <li> an indicator light to show that the windmill is not spinning fast enough </li>
+        <li>an indicator light to show that the windmill is spinning too quickly</li>
+        <li>an indicator light whose intensity increases as the windmill speed increases</li>
+      </ul>
+  </ul>
+<h3>My Role</h3>
+<ul>
+  <li>Designed the fan stand and propeller in CAD.</li>
+  <li>Built and tested the rectifier and comparator circuits.</li>
+  <li>Measured voltage, frequency, and threshold behavior.</li>
+</ul>
+<h3>Key Features</h3>
+<ul>
+  <li>Full-wave rectification using four diodes.</li>
+  <li>47 µF smoothing capacitor and 330 Ω resistor.</li>
+  <li>LM399 comparator with independent potentiometer thresholds.</li>
+  <li>Separate high-speed and low-speed indicator LEDs.</li>
+</ul>
+<h3>Results</h3>
+<ul>
+  <li>Rectified output increased from 1.35 V to 2.45 V with fan speed and distance changes.</li>
+  <li>The comparator correctly activated the appropriate indicator LEDs.</li>
+  <li>Verified performance in both MultiSIM and the physical breadboard setup.</li>
+</ul>
+</div>
+</div>
+<section class="story-sections container" aria-label="Project image sections">
+
+  <article class="story-card text-only">
+    <div class="story-copy">
+      <h3>CAD Design</h3>
+      <p>A custom stand and revised propeller were modeled to support the fan blades and provide a stable experimental setup.</p>
+      <div class="media-grid three">
+        <div class="media-frame small"><img src="images/turbinestandCAD.png" alt="Front CAD view of the turbine stand"></div>
+        <div class="media-frame small"><img src="images/bladecad.png" alt="CAD model of the turbine blades"></div>
+        <div class="media-frame small"><img src="images/turbineassemblycad.png" alt="Complete turbine assembly CAD model"></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="story-card text-only">
+    <div class="story-copy">
+      <h3>Rectifier and Comparator Circuits</h3>
+      <p>The rectifier forces AC current through diodes in one direction and the capacitor smooths the resulting DC. The comparator compares this signal against thresholds set by two potentiometers.</p>
+    </div>
+  </article>
+
+  <article class="story-card text-only">
+    <div class="story-copy">
+      <h3>Experimental Data</h3>
+      <p>Measurements showed that AC voltage and frequency decreased as fan distance increased or fan speed dropped.</p>
+      <table class="data-table">
+        <thead><tr><th>Fan speed</th><th>Distance</th><th>Frequency</th><th>AC pk-pk</th></tr></thead>
+        <tbody>
+          <tr><td>3</td><td>1 phone away</td><td>62.6 Hz</td><td>9.4 V</td></tr>
+          <tr><td>3</td><td>2 phones away</td><td>54.6 Hz</td><td>8.8 V</td></tr>
+          <tr><td>2</td><td>2 phones away</td><td>40.3 Hz</td><td>6.19 V</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="story-card text-only">
+    <div class="story-copy">
+      <h3>Initial Circuit Design</h3>
+      <p>Before modeling the circuit in Multisim, I worked with my lab partner to brainstorm how we would convert the AC voltage output from the generator to a DC voltage and how create indicator lights based on the fan speed. What we brainstormed was a rectifier circuit to convert the AC voltage to DC voltage and a comparator circuit to compare the input DC voltage from the rectifier circuit to a voltage threshhold set by potentiometers. From there, we could get a low speed LED that turns on when the rectifier voltage is lower than the voltage threshold set by one potentiometer and a high speed LED to turn on when the rectifier voltage was above the threshold voltage set by another potentiometer. I created initial sketches of the rectifier and comparator circuits.</p>
+      <div class="media-grid">
+        <div class="media-frame circuit-image"><img src="images/rectifiercircuitsketch.png" alt="Initial rectifier circuit sketch"></div>
+        <div class="media-frame circuit-image"><img src="images/comparatorcircuitsketch.png" alt="Initial comparator circuit sketch"></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="story-card text-only">
+    <div class="story-copy">
+      <h3>Physical Setup and Testing</h3>
+      <p>Before building the physical circuit, I modeled the circuit in Multisim. I tested different potentiometer settings to confirm the high and low speed LED behavior. This is an image of the physical circuit setup. </p>
+      <div class="horizontal-scroll-gallery fit-gallery" aria-label="Physical circuit and simulation photos">
+        <div class="media-frame photo"><img src="images/multisimresults.png" alt="Multisim results"></div>
+        <div class="media-frame photo"><img src="images/physicalcircuit.png" alt="Physical circuit setup"></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="story-card text-only">
+    <div class="story-copy">
+      <h3>Reflections and Conclusions</h3>
+      <p>The circuit worked as intended. The 47 µF capacitor charged near each rectified peak and supplied current between peaks, keeping the comparator input stable instead of pulsing.</p>
+      <ul>
+        <li>The 330 Ω resistor kept ripple near 0.3 V, within the margin between thresholds.</li>
+        <li>Potentiometers made threshold adjustment significantly more practical than fixed voltage-divider resistors.</li>
+        <li>Future improvements include soldered connections and an amplifier to increase the intensity LED range.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+</main>
+<footer>
+<div class="container">
+<p>© 2026 Pablo Pena. All rights reserved.</p>
+</div>
+</footer>
+<script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const knobIcon = document.getElementById('knobIcon');
+    const themeKey = 'portfolio-theme';
+
+    function setTheme(theme){
+      root.setAttribute('data-theme', theme);
+      localStorage.setItem(themeKey, theme);
+      knobIcon.className = theme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+    }
+
+    const savedTheme = localStorage.getItem(themeKey);
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+    toggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+    });
+  </script>
+</body>
+</html>
