@@ -267,7 +267,7 @@ html[data-theme="dark"] .btn-solid{background:var(--ink); color:var(--bg);}
 }
 .tl-item.current .tl-year{color:var(--accent);}
 .tl-node{
-  position:absolute; left:32px; top:6px; width:9px; height:9px; border-radius:50%;
+  position:absolute; left:-58px; top:6px; width:9px; height:9px; border-radius:50%;
   background:var(--bg); border:2px solid var(--ink-faint);
 }
 .tl-item.current .tl-node{border-color:var(--accent); background:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent);}
@@ -275,6 +275,7 @@ html[data-theme="dark"] .btn-solid{background:var(--ink); color:var(--bg);}
   background:var(--surface); border:1px solid var(--line); padding:22px 26px;
   display:flex; flex-direction:column; gap:12px;
 }
+.tl-card-stack{display:grid; gap:16px;}
 .tl-role{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:baseline;}
 .tl-role h3{font-size:17px; font-weight:600;}
 .tl-role .tl-title{
@@ -361,8 +362,11 @@ footer p{margin:0; font-size:12px; color:var(--ink-faint); font-family:'IBM Plex
   .work-list{grid-template-columns:1fr;}
   .timeline{padding-left:60px;}
   .tl-year{left:-60px; width:44px; font-size:17px;}
-  .tl-node{left:20px;}
+  .tl-node{left:-40px;}
   .timeline::before{left:24px;}
+  .tl-card{padding:18px 20px;}
+  .tl-role{display:block;}
+  .tl-role .tl-title{display:block; margin-top:6px;}
 }
 </style>
 </head>
@@ -397,7 +401,7 @@ footer p{margin:0; font-size:12px; color:var(--ink-faint); font-family:'IBM Plex
     <div class="sheet-top">
       <span>Sheet 01 / Portfolio</span>
       <span class="status"><span class="dot"></span>Open to co-ops — Spring 2027</span>
-      <span>Rev. 2026.09</span>
+      <span>Rev. 2026.12</span>
     </div>
     <div class="hero-main">
       <div>
@@ -468,26 +472,40 @@ footer p{margin:0; font-size:12px; color:var(--ink-faint); font-family:'IBM Plex
     </div>
     <div class="timeline">
       <div class="tl-item current">
-        <div class="tl-year mono">2026</div>
-        <div class="tl-card">
-          <div class="tl-role">
-            <h3>Yu Research Group</h3>
-            <span class="tl-title">Undergraduate Research Assistant</span>
-          </div>
-          <ul class="tl-list">
-            <li>Researching carbon dioxide reduction through electrocatalysis</li>
-          </ul>
-        </div>
-        
+        <div class="tl-year mono">2027</div>
         <div class="tl-node"></div>
         <div class="tl-card">
           <div class="tl-role">
-            <h3>BlackPearl Technology</h3>
-            <span class="tl-title">Mechanical Engineer Intern</span>
+            <h3>Celestica</h3>
+            <span class="tl-title">Incoming Mechanical Engineering Intern</span>
           </div>
           <ul class="tl-list">
-            <li>Spearheaded the design and implementation of mechanical components for a high-performance data acquisition device</li>
+            <li>Working on computer rack hardware</li>
           </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year mono">2026</div>
+        <div class="tl-node"></div>
+        <div class="tl-card-stack">
+          <div class="tl-card">
+            <div class="tl-role">
+              <h3>Yu Research Group</h3>
+              <span class="tl-title">Undergraduate Research Assistant</span>
+            </div>
+            <ul class="tl-list">
+              <li>Researching carbon dioxide reduction through electrocatalysis</li>
+            </ul>
+          </div>
+          <div class="tl-card">
+            <div class="tl-role">
+              <h3>BlackPearl Technology</h3>
+              <span class="tl-title">Mechanical Engineer Intern</span>
+            </div>
+            <ul class="tl-list">
+              <li>Spearheaded the design and implementation of mechanical components for a high-performance data acquisition device</li>
+            </ul>
+          </div>
         </div>
       </div>
       <div class="tl-item">
