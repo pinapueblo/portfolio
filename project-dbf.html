@@ -214,6 +214,41 @@
       scroll-snap-align: start;
     }
 
+
+    /* Credited teammate work */
+    .credit-note {
+      border-left: 3px solid var(--accent);
+      background: var(--surface-2);
+      padding: 10px 14px;
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+    figure.credited { margin: 0; min-width: 0; }
+    figure.credited .media-frame { position: relative; }
+    figure.credited .media-frame img { width: 100%; height: auto; }
+    .credit-badge {
+      position: absolute; top: 8px; left: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+      background: var(--surface); color: var(--ink-soft);
+      border: 1px solid var(--line-strong);
+      padding: 2px 7px;
+    }
+    figure.credited figcaption {
+      font-size: 12px; color: var(--ink-soft);
+      margin-top: 6px; line-height: 1.45;
+    }
+    figure.credited figcaption .by {
+      font-family: 'IBM Plex Mono', monospace; color: var(--ink-faint);
+      display: block;
+    }
+    .my-response {
+      margin-top: 14px; padding: 12px 14px;
+      border: 1px solid var(--line-strong); background: var(--surface);
+      font-size: 14px;
+    }
+    .my-response strong { color: var(--accent); font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; display:block; margin-bottom:4px; }
+
     footer { border-top: 1px solid var(--line); padding: 28px 0; text-align: center; margin-top: 40px; }
     footer p { margin: 0; font-size: 12px; color: var(--ink-faint); font-family: 'IBM Plex Mono'; }
 
@@ -247,7 +282,7 @@
 <div class="hero-card">
 <div class="eyebrow">Project — RC aircraft</div>
 <h1>Texas Design Build Fly RC Plane</h1>
-<p>As the Composites Engineer for UT Austin's Design Build Fly team, I designed and manufactured lightweight composite fuselage tooling and carbon fiber structures for an AIAA competition aircraft. My work focused on transforming aerodynamic CAD models into manufacturable composite components using custom 3D-printed molds, hybrid carbon fiber/Kevlar layups, and vacuum bagging while meeting strict weight and structural requirements.</p>
+<p>As a Structures Engineer for UT Austin's Design Build Fly team, I worked on manufacturing lightweight composite fuselages for an AIAA competition aircraft by using custom 3D-printed molds, hybrid carbon fiber/Kevlar layups, and vacuum bagging.</p>
 </div>
 <div class="content-grid">
 <div class="panel">
@@ -275,7 +310,6 @@
 <h3>My Role</h3>
 <ul>
   <li>Performing carbon fiber/Kevlar layup and executed vacuum bagging.</li>
-  <li>Collaborated with the aerodynamics team to convert CAD surfaces into manufacturable structures.</li>
 </ul>
 <h3>Manufacturing</h3>
 <ul>
@@ -296,17 +330,33 @@
   <article class="story-card">
     <div class="story-copy">
       <h3>CAD and analysis</h3>
-      <p>Every project begins with a little CAD.</p>
+      <p class="credit-note"><strong>My role:</strong> composites manufacturing (carbon fiber/Kevlar layup). The CAD and FEA below were produced by my teammates; I used them to choose layup schedules and fiber orientations.</p>
       <div class="media-grid">
-        <div class="media-frame small"><img src="images/planecad.png" alt="CAD image goes here" /> </div>
-        <div class="media-frame small"><img src="images/interiorplanecad.png" alt="CAD image 2 goes here" /> </div>
+        <figure class="credited">
+          <div class="media-frame small"><span class="credit-badge">Teammate work</span><img src="images/planecad.png" alt="Full aircraft CAD model"/></div>
+          <figcaption>Full aircraft CAD.<span class="by">CAD by Sophia Portas, UT Design Build Fly</span></figcaption>
+        </figure>
+        <figure class="credited">
+          <div class="media-frame small"><span class="credit-badge">Teammate work</span><img src="images/interiorplanecad.png" alt="Interior structure CAD of the aircraft"/></div>
+          <figcaption>Interior structure CAD.<span class="by">CAD by Sophia Portas, UT Design Build Fly</span></figcaption>
+        </figure>
       </div>
       <div class="media-grid">
-        <div class="media-frame small"><img src="images/landinggearfea.png" alt="FEA analysis image goes here" /> </div>
+        <figure class="credited">
+          <div class="media-frame small"><span class="credit-badge">Teammate work</span><img src="images/landinggearfea.png" alt="FEA of the landing gear"/></div>
+          <figcaption>Landing gear FEA.<span class="by">FEA by David Ramirez, UT Design Build Fly</span></figcaption>
+        </figure>
+      </div>
+      <div class="my-response">
+        <strong>My response</strong>
+        The landing gear analysis informed the structural layup: ±45° carbon fiber for stiffness and shear, with 0° Kevlar reinforcement for toughness.
       </div>
     </div>
     <div class="story-media">
-      <div class="media-frame"><img src="images/fuselageCAD.png" alt="Final CAD or analysis image goes here"/></div>
+      <figure class="credited">
+          <div class="media-frame"><span class="credit-badge">Teammate work</span><img src="images/fuselageCAD.png" alt="FEA of the fuselage showing total deformation"/></div>
+          <figcaption>Fuselage FEA (total deformation).<span class="by">FEA by David Ramirez, UT Design Build Fly</span></figcaption>
+        </figure>
     </div>
   </article>
 
@@ -362,6 +412,15 @@
       </div>
     </div>
   </article>
+</section>
+<section class="container" aria-label="Team credits" style="margin-top:24px">
+<div class="panel">
+<h2>Team credits</h2>
+<ul>
+<li><strong>CAD:</strong> Sophia Portas</li>
+<li><strong>FEA / structures:</strong> David Ramirez</li>
+</ul>
+</div>
 </section>
 </main>
 <footer>
