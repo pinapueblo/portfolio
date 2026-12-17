@@ -146,6 +146,38 @@
       color: var(--bg);
     }
     .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+    h3 { font-family: 'Space Grotesk', sans-serif; margin: 0; letter-spacing: -0.01em; }
+    .hero-card .meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-faint); }
+    .hero-card .meta b { color: var(--ink-soft); font-weight: 500; }
+    .hero-img { margin-top: 28px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; align-items: start; }
+    .section { margin-bottom: 24px; padding: 32px clamp(20px, 4vw, 48px); display: block; }
+    .section h2 { margin-bottom: 14px; }
+    .section h3 { font-size: 17px; margin: 26px 0 10px; }
+    .section p { color: var(--ink-soft); margin: 0 0 14px; max-width: 820px; }
+    .section ul { color: var(--ink-soft); padding-left: 20px; margin: 0 0 14px; max-width: 820px; }
+    .section li { margin-bottom: 10px; }
+    .section li strong, .section p strong { color: var(--ink); }
+    .section a.inline { color: var(--accent); border-bottom: 1px solid currentColor; }
+    figure { margin: 18px 0; }
+    figure img, figure video { width: 100%; height: auto; border: 1px solid var(--line); background: var(--surface-2); }
+    figcaption { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-faint); margin-top: 8px; }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0; }
+    .media-grid figure { margin: 0; }
+    .media-small { max-width: 480px; }
+    .media-small figure { margin: 18px 0; }
+    code { font-family: 'IBM Plex Mono', monospace; font-size: 0.88em; background: var(--surface-2); padding: 2px 6px; border-radius: 2px; }
+    pre { background: var(--surface-2); border: 1px solid var(--line); padding: 14px 16px; overflow-x: auto; margin: 0 0 14px; }
+    pre code { background: none; padding: 0; font-size: 12.5px; color: var(--ink); }
+    details { border: 1px solid var(--line); padding: 12px 16px; margin: 18px 0; }
+    details summary { cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--ink); }
+    details[open] summary { margin-bottom: 14px; }
+    .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: none; }
+    .team > div { border: 1px solid var(--line); padding: 16px; }
+    .team h3 { margin: 0 0 6px; font-size: 16px; }
+    .team p { margin: 0; font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    @media (max-width: 860px) { .hero-img { grid-template-columns: 1fr; } }
     footer { border-top: 1px solid var(--line); padding: 28px 0; text-align: center; margin-top: 40px; }
     footer p { margin: 0; font-size: 12px; color: var(--ink-faint); font-family: 'IBM Plex Mono'; }
     @media (max-width: 860px) { .nav-links { display: none; } }
@@ -173,16 +205,108 @@
   <main>
     <div class="container">
       <div class="hero-card">
-        <div class="eyebrow">Project — Robotics — Work in Progress</div>
+        <div class="eyebrow">Project — Robotics — Legs and Locomotion</div>
         <h1>Walking Delivery Robot</h1>
-        <p>This walking delivery robot project is a work in progress. This page will be updated with the design, build, and testing details as development continues.</p>
+        <p>A walking robot designed to deliver food and beverages using a linkage-driven locomotion mechanism and an onboard tray. Built for ME 350R with Anastasiia Brund and Peter Nguyen.</p>
+        <div class="meta"><span><b>Course</b> ME 350R</span><span><b>Track</b> Legs and Locomotion</span><span><b>Team</b> Anastasiia Brund, Peter Nguyen, Pablo Pena</span></div>
+        <div class="hero-img">
+          <figure><img src="https://github.com/user-attachments/assets/bea3d6d3-b472-46b3-b2b4-84213a224034" alt="Final CAD of the walking delivery robot" loading="lazy" /><figcaption>Final CAD</figcaption></figure>
+          <figure><img src="https://github.com/user-attachments/assets/4a673274-d89e-4b3b-b288-a0bf38d032bf" alt="Assembled walking delivery robot" loading="lazy" /><figcaption>Assembled robot</figcaption></figure>
+        </div>
       </div>
 
-      <div class="panel">
-        <h2>Build log coming soon</h2>
-        <p>I’m currently developing this project. More information and project documentation will be added as the design and build progress.</p>
-        <a href="https://github.com/AnastasiiaBerezovska/ME-350R-Project" class="btn" target="_blank" rel="noopener noreferrer">View Project Progress on GitHub <i class="fa-brands fa-github"></i></a>
-        <a href="projects.html" class="btn">Back to Projects <i class="fa-solid fa-arrow-left"></i></a>
+      <div class="panel section">
+        <h2>Overview</h2>
+        <p>Our goal was to build a robotic waiter that can carry snacks and drinks to a user. The robot combines a walking mechanism with a tray mounted above the chassis, with an emphasis on smooth, stable motion to reduce spills and keep the payload secure.</p>
+        <p>The primary control mode is remote control. As an extension, we added computer vision so the robot can respond to a user's hand wave and move toward them.</p>
+        <div class="actions">
+          <a href="https://docs.google.com/spreadsheets/d/16ZARARR6a1qfLJMSYsjxh-cHdoF95DUiiNxAMhKOWgo/edit?usp=sharing" class="btn" target="_blank" rel="noopener noreferrer">Bill of Materials <i class="fa-solid fa-table"></i></a>
+          <a href="https://github.com/AnastasiiaBerezovska/ME-350R-Project" class="btn" target="_blank" rel="noopener noreferrer">View on GitHub <i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+
+      <div class="panel section">
+        <h2>Linkage Design</h2>
+        <h3>Initial Jansen Linkage Simulation</h3>
+        <div class="media-small"><figure><img src="https://raw.githubusercontent.com/AnastasiiaBerezovska/ME-350R-Project/main/Python/PythonImages/jansenlinkagesim.gif" alt="Initial Jansen linkage simulation" loading="lazy" /></figure></div>
+        <h3>Initial 3D Print and Motion Test</h3>
+        <p>We first printed the linkage in PETG to physically validate the proof of concept. We needed a way to ground the link during the motion test, and coincidentally found a pizza box outside, which was perfect (and fitting for the theme of a food delivery robot). The joints were a bit stiff due to incorrect tolerancing on the 3D-printed pin joints, and the input crank didn't give perfectly controlled motion since it was turned by hand, approximating circular motion.</p>
+        <div class="media-small"><figure><img src="https://raw.githubusercontent.com/AnastasiiaBerezovska/ME-350R-Project/main/CAD/CADImages/jansenlinkage3Dprint.jpeg" alt="Initial Jansen linkage 3D print" loading="lazy" /></figure><figure><img src="https://raw.githubusercontent.com/AnastasiiaBerezovska/ME-350R-Project/main/CAD/CADImages/bindingtest.gif" alt="Binding test of the 3D printed linkage" loading="lazy" /></figure></div>
+        <h3>Python Synthesis</h3>
+        <p>Next, we wrote a Python optimization program that takes the starting dimensions and adjusts the link lengths so the foot hits seven target points along a 70 mm stance, while keeping joint angles in a range where the mechanism won't bind. It brought the path error from the initial design down from about 7 mm to under 2 mm.</p>
+        <div class="media-grid"><figure><img src="https://raw.githubusercontent.com/AnastasiiaBerezovska/ME-350R-Project/main/Python/PythonImages/targetpath.png" alt="Target foot path" loading="lazy" /></figure><figure><img src="https://raw.githubusercontent.com/AnastasiiaBerezovska/ME-350R-Project/main/Python/PythonImages/pythonsim.gif" alt="Optimized linkage simulation" loading="lazy" /></figure></div>
+      </div>
+
+      <div class="panel section">
+        <h2>Build</h2>
+        <p>We 3D printed a version of the linkage that connected two legs with one hand-actuated crank to validate the geometry before committing to the full build. We got the predicted output motion, but printing took too long: about 5 hours for one set of 2 legs, which would mean roughly 20 hours of waiting for all 8 legs.</p>
+        <p>The printed pins were also a problem. Our 0.15 mm clearances were too tight, and because the pins were printed on their long cylindrical face, layer lines gave inconsistent contact. That made hand-cranking rough (which is why the demo video is a timelapse).</p>
+        <p>To fix both issues we moved to laser-cut leg linkages, optimizing for iteration speed while the design was still changing. Laser cutting took about 10 minutes for 4 legs (~20 minutes total), and bolts and nuts replaced the printed pins, removing the need to tolerance the joints.</p>
+        <figure><video controls muted playsinline preload="metadata" src="https://github.com/user-attachments/assets/3d5dc907-4e7f-432a-a2bc-3a3a518d8b38"></video><figcaption>Hand-cranked laser-cut linkage</figcaption></figure>
+        <p>With the hand-cranked mechanism working, we connected the linkage to the specified 12V 30 RPM gear motor, wired directly to the 12V supply.</p>
+        <div class="media-grid"><figure><img src="https://github.com/user-attachments/assets/f85d6f0d-2abe-4159-9a0b-eb8cbf58d86d" alt="Motor driving the linkage" loading="lazy" /></figure><figure><video controls muted playsinline preload="metadata" src="https://github.com/user-attachments/assets/54d2b643-821f-4bde-be4a-9358a7a51671"></video><figcaption>Motor-driven linkage test</figcaption></figure></div>
+        <p>In our first walking test with the legs fully assembled, the robot didn't walk perfectly straight, the legs weren't fully secure and could bend around the spacers, and some bolts weren't tightened enough, letting joints wobble in their pin slots.</p>
+        <figure><video controls muted playsinline preload="metadata" src="https://github.com/user-attachments/assets/ff2c5536-2e08-42c2-80dc-8995a4ee9c34"></video><figcaption>First walking test</figcaption></figure>
+      </div>
+
+      <div class="panel section">
+        <h2>Computer Vision</h2>
+        <p>We tested how CV could control the motors by connecting a Raspberry Pi Pico to a laptop camera and checking whether the motors responded to a wave command.</p>
+        <div class="media-grid"><figure><video controls muted playsinline preload="metadata" src="https://github.com/user-attachments/assets/ab52b6bb-3338-4798-b853-3c715cff3eb6"></video></figure><figure><video controls muted playsinline preload="metadata" src="https://github.com/user-attachments/assets/0f0f26c8-911c-490f-a384-ba61b3063bf4"></video></figure></div>
+        <p>The result is a vision and control system that lets the robot respond to a hand wave. A laptop processes webcam video with MediaPipe and sends drive commands over USB to a Raspberry Pi Pico running custom firmware.</p>
+        <ul>
+          <li><strong>Wave detection and person identification.</strong> We detect an open hand moving back and forth and use pose landmarks to identify who waved when multiple people are in view. Each wave triggers one maneuver, and the system waits for the hand to become still before accepting another. The webcam captures MJPG video at 1280 x 720, up from 640 x 480.</li>
+          <li><strong>Command feedback and safety stops.</strong> The Pico acknowledges every drive command, so receipt can be verified in the terminal. The motors stop automatically after 300 ms without communication from the laptop, and pressing the spacebar also stops the robot.</li>
+          <li><strong>Motor tuning and turning.</strong> We got the motors moving by raising the firmware's PWM limit from 153 to 255 and running them at 200. In simple mode, the robot walks forward on the first wave and turns around and walks back on each subsequent wave. Because turning in place was slow, we broke each turnaround into short turns with steps in between and increased walking time per wave.</li>
+          <li><strong>Simulation and testing.</strong> We built a simulator and wrote tests for the driving code. We also developed a follow mode that uses an ArUco marker to track the robot and guide it toward the person who waved. Follow mode was tested in simulation only.</li>
+          <li><strong>Camera troubleshooting.</strong> We tried a lower camera clock and added initialization retries on the ESP32-CAM. The board still couldn't detect the camera, so we suspect an issue with the camera module or ribbon cable.</li>
+        </ul>
+        <details>
+          <summary>How to run</summary>
+          <p>The code is in <code>wave_walker_esp32cam/</code> on the <code>Anastasiia_Branch</code> branch.</p>
+          <p><strong>Setup (once):</strong></p>
+          <pre><code>git clone https://github.com/AnastasiiaBerezovska/ME-350R-Project.git
+cd ME-350R-Project
+git checkout Anastasiia_Branch
+cd wave_walker_esp32cam
+python3 -m venv ~/venvs/ml
+source ~/venvs/ml/bin/activate
+pip install -r requirements.txt
+python setup_assets.py</code></pre>
+          <p>Upload <code>firmware/walker_usb/walker_usb.ino</code> to the Pico with the Arduino IDE (board: Raspberry Pi Pico).</p>
+          <p><strong>Run (Pico plugged in over USB):</strong></p>
+          <pre><code>cd wave_walker_esp32cam
+source ~/venvs/ml/bin/activate
+python walker.py check --port /dev/ttyACM0
+python walker.py simple --port /dev/ttyACM0 --drive --pwm 200 --turn-pwm 200</code></pre>
+          <p>Click the camera window first. Space stops, T turns around, Q quits. <code>--walk-seconds</code> and <code>--turn-seconds</code> change how long it walks and turns.</p>
+          <p><strong>Follow mode</strong> (needs the marker on the robot, only tested in simulation):</p>
+          <pre><code>python walker.py follow --port /dev/ttyACM0 --drive --pwm 200 --turn-pwm 200 --marker-height-m 0.30</code></pre>
+        </details>
+      </div>
+
+      <div class="panel section">
+        <h2>What We Would Change</h2>
+        <ul>
+          <li><strong>A working ESP32-CAM.</strong> Our intended camera didn't work and we didn't have time to order another, so we connected a data cable to a laptop for the CV. With more time to debug it, the camera could connect directly to the Pico and we could drop the 9 ft data cable sticking out the side.</li>
+          <li><strong>Battery power.</strong> Ideally a battery would power the bot instead of an AC-to-DC converter plugged into a wall.</li>
+          <li><strong>A higher-power motor.</strong> The 30 RPM motors slow to ~24 RPM at rated load, and the 1.9:1 reduction we added for torque cut the crank to ~12.6 RPM (about 1.5 cm/s at a ~70 mm stride). A motor with more power, not just more RPM, could drive the crank directly without trading speed for torque.</li>
+          <li><strong>A more efficient motor driver</strong> that doesn't draw as much voltage.</li>
+          <li><strong>Crimped connectors or a PCB</strong> in place of loose wiring.</li>
+        </ul>
+      </div>
+
+      <div class="panel section">
+        <h2>Contributions</h2>
+        <div class="team">
+          <div><h3>Anastasiia</h3><p>Python synthesis, CV wave detection, Pico firmware, robot marker tracking &amp; calibration, walk &amp; turn modes, simulator &amp; tests.</p></div>
+          <div><h3>Pablo</h3><p>Electrical wiring of the bot, CAD for chassis &amp; spacers, manufacturing of gears, spacers, chassis &amp; tray, and physical assembly of the robot.</p></div>
+          <div><h3>Peter</h3><p>CAD for linkages based on synthesis dimensions, spacers &amp; gears, manufacturing of spacers, and physical assembly of the robot.</p></div>
+        </div>
+        <div class="actions" style="margin-top:28px">
+          <a href="https://github.com/AnastasiiaBerezovska/ME-350R-Project" class="btn" target="_blank" rel="noopener noreferrer">View Project on GitHub <i class="fa-brands fa-github"></i></a>
+          <a href="projects.html" class="btn">Back to Projects <i class="fa-solid fa-arrow-left"></i></a>
+        </div>
       </div>
     </div>
   </main>
